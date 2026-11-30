@@ -40,3 +40,7 @@ Thumbs.db
 
 # 本地交接记录（只留在本机，不进版本库）
 /HANDOVER.md
+
+# 部署脚本（写有服务器地址，只留在本机，不进版本库）
+/deploy.sh
+/deploy.cmd
