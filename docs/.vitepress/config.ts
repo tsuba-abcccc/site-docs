@@ -70,6 +70,7 @@ export default defineConfig({
           { text: "maimai 常用资源汇总", link: "/maimai" },
           { text: "maimai 维护手册", link: "/maimai-maintenance" },
           { text: "塘沽金街舞萌公告板", link: "/maimai-board" },
+          { text: "maimai Q", link: "https://maimaiq.abcccc.top/", target: "_self" },
         ],
       },
     ],
@@ -93,6 +94,7 @@ export default defineConfig({
     nav: [
       { text: "首页", link: "/" },
       { text: "更多", link: "/intro" },
+      { text: "maimai Q", link: "https://maimaiq.abcccc.top/", target: "_self" },
       { text: "GitHub", link: "https://github.com/tsuba-abcccc" },
     ],
     darkModeSwitchLabel: "浅色 / 深色",

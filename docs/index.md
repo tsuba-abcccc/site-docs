@@ -17,6 +17,11 @@ hero:
       text: GitHub
       link: https://github.com/tsuba-abcccc
 
+    - theme: alt
+      text: maimai Q
+      link: https://maimaiq.abcccc.top/
+      target: _self
+
 # features:
 #   - title: 💻 前端开发
 #     details: HTML / CSS / JavaScript / Vue / React
