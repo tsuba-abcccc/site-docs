@@ -12,11 +12,11 @@ outline: [2, 3]
 ### 这些都是我
 
 <div class="avatar-row">
-<img src="./public/头像1.jpg" class="avatar1" />
-<img src="./public/头像2.jpg" class="avatar2" />
-<img src="./public/头像3.jpg" class="avatar3" />
-<img src="./public/头像4.jpg" class="avatar4" />
-<img src="./public/头像5.jpg" class="avatar5" />
+<img src="./assets/avatars/avatar-1.webp" class="avatar1" alt="糍粑的头像 1" width="100" height="100" decoding="async" />
+<img src="./assets/avatars/avatar-2.webp" class="avatar2" alt="糍粑的头像 2" width="100" height="100" decoding="async" />
+<img src="./assets/avatars/avatar-3.webp" class="avatar3" alt="糍粑的头像 3" width="100" height="100" decoding="async" />
+<img src="./assets/avatars/avatar-4.webp" class="avatar4" alt="糍粑的头像 4" width="100" height="100" decoding="async" />
+<img src="./assets/avatars/avatar-5.webp" class="avatar5" alt="糍粑的头像 5" width="100" height="100" decoding="async" />
 </div>
 
 ### = 糍粑 / 啊波呲 / tsuba\_abcccc / ツバ

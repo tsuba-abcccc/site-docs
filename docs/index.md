@@ -6,7 +6,7 @@ hero:
   text: 你好,  我是糍粑 ^ ^
   tagline: 这是一个  _abcccc 的网站。
   image:
-    src: /头像2.jpg
+    src: /avatar-hero.webp
     alt: "糍粑"
   actions:
     - theme: brand
