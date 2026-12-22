@@ -25,6 +25,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          # 取完整历史。页面上的“更新时间”来自每个文件的最后一次提交，
+          # 默认只取最新一个提交时，所有页面都会显示成同一天。
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
