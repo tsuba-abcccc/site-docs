@@ -9,6 +9,13 @@ export default defineConfig({
   cleanUrls: true,
   metaChunk: true,
   lastUpdated: true,
+  // 构建时生成 sitemap.xml，供搜索引擎发现页面。
+  sitemap: {
+    hostname: "https://abcccc.top",
+    // PDF 阅读页要带参数才有内容，不需要被收录。
+    transformItems: (items) =>
+      items.filter((item) => !item.url.includes("pdf-viewer")),
+  },
   markdown: {
     config(md) {
       const defaultHeadingClose = md.renderer.rules.heading_close ||
@@ -31,28 +38,9 @@ export default defineConfig({
       modulePreload: {
         polyfill: true,
       },
-      rollupOptions: {
-        output: {
-          manualChunks(id) {
-            const normalizedId = id.replaceAll("\\", "/");
-
-            if (normalizedId.includes("/node_modules/pdfjs-dist/")) {
-              return "pdfjs";
-            }
-
-            if (normalizedId.includes("/node_modules/vue-pdf-embed/")) {
-              return "vue-pdf-embed";
-            }
-
-            if (
-              normalizedId.includes("/node_modules/leafer-ui/") ||
-              normalizedId.includes("/node_modules/@leafer")
-            ) {
-              return "leafer";
-            }
-          },
-        },
-      },
+      // 这里原先用 manualChunks 把 pdfjs、vue-pdf-embed、leafer 各自单独分块。
+      // 但 Rollup 会把公共辅助代码也放进这些分块，导致主脚本静态依赖它们，
+      // 每个页面都要下载约 800KB 的 PDF 相关脚本。去掉之后由动态 import 自然分块。
     },
   },
 
@@ -128,20 +116,8 @@ export default defineConfig({
       {},
       `if (location.hostname === "maimai.abcccc.top" && (location.pathname === "/" || location.pathname === "/index.html")) location.replace("/maimai-board")`,
     ],
-    [
-      "link",
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-    ],
-    [
-      "link",
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
-    ],
-    [
-      "link",
-      {
-        href: "https://fonts.googleapis.com/css2?family=Roboto&display=swap",
-        rel: "stylesheet",
-      },
-    ],
+    // 标签页图标：由首页头像缩小而来（docs/public/favicon.png）。
+    ["link", { rel: "icon", type: "image/png", href: "/favicon.png" }],
+    ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
   ],
 });
